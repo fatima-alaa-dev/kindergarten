@@ -1,0 +1,190 @@
+/* ===== المتغيرات: الألوان والخط (نغيرها من مكان واحد) ===== */
+:root {
+  --navy: #1f3a5f;      /* لون النص والعناوين */
+  --sky: #4ab3e8;       /* أزرق سماوي للروابط */
+  --sun: #ffd34e;       /* أصفر */
+  --coral: #ff7a59;     /* برتقالي للأزرار */
+  --cream: #fff9e6;     /* خلفية الصفحة */
+}
+
+/* box-sizing: حتى الـ padding والـ border يدخلون ضمن العرض (box model) */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", Tahoma, Arial, sans-serif; /* خط + بدائل */
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.8;
+}
+
+/* الصور مرنة: ما تطلع أكبر من الشاشة */
+img { max-width: 100%; height: auto; }
+
+a { color: var(--navy); }
+
+h1, h2, h3 { line-height: 1.3; }
+
+/* ===== الهيدر والقائمة (تصميم الجوال أول شي) ===== */
+.site-header {
+  background: var(--sun);
+  padding: 0.75rem 1rem;
+  display: flex;              /* flexbox: عناصر بصف */
+  flex-wrap: wrap;            /* إذا ما كفى المكان تنزل لسطر ثاني */
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.menu-btn {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* القائمة مخفية بالجوال، وتظهر لما JavaScript يضيف كلاس open */
+.main-nav { display: none; width: 100%; }
+.main-nav.open { display: block; }
+
+.main-nav ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.main-nav a {
+  display: block;
+  padding: 0.6rem 0.5rem;
+  text-decoration: none;
+  font-weight: bold;
+}
+.main-nav a.active { background: var(--navy); color: #fff; border-radius: 8px; }
+
+/* ===== المحتوى ===== */
+main { padding: 1rem; max-width: 1100px; margin: 0 auto; }
+
+.hero { display: grid; gap: 1rem; padding: 1rem 0; } /* grid: شبكة */
+.hero h1 { font-size: 1.8rem; margin: 0 0 0.5rem; }
+
+.btn {
+  display: inline-block;
+  background: var(--coral);
+  color: #1f1f1f;             /* لون غامق حتى يكون التباين جيد */
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  border: 0;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cards { display: grid; gap: 1rem; } /* بالجوال كارد تحت كارد */
+.card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  border-right: 6px solid var(--sky);
+}
+.card h3 { margin-top: 0; }
+
+/* ===== صفحة من نحن ===== */
+.table-wrap { overflow-x: auto; } /* الجدول يتحرك أفقياً بالجوال */
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid var(--navy); padding: 0.6rem; text-align: right; }
+th { background: var(--sky); color: #10263f; }
+
+/* ===== صفحة اتصل بنا ===== */
+form { display: grid; gap: 0.4rem; max-width: 560px; }
+label { font-weight: bold; margin-top: 0.5rem; }
+input, textarea {
+  padding: 0.6rem;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  font: inherit;
+  width: 100%;
+}
+input:focus, textarea:focus, button:focus, a:focus {
+  outline: 3px solid var(--coral); /* مؤشر واضح للي يستخدم الكيبورد */
+  outline-offset: 2px;
+}
+.error { color: #b00020; font-size: 0.9rem; min-height: 1.2em; }
+#form-status { color: #0b6b2e; font-weight: bold; }
+
+/* ===== الفوتر ===== */
+.site-footer {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+.site-footer p { margin: 0.2rem 0; }
+
+/* ===== الصور ===== */
+/* صورة الواجهة: تعبي العرض وتنقص من الأطراف بدون تشويه */
+.hero img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;       /* الصورة تظهر كاملة بدون قص */
+  border-radius: 12px;
+}
+
+/* عبارة الترحيب جنب صورة الواجهة */
+.welcome {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.3rem 1rem;
+  background: var(--sun);
+  border-radius: 999px;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* صورة من نحن: تظهر كاملة بدون قص (contain) */
+.about img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* صفحة اتصل بنا: النموذج والصورة */
+.contact-layout { display: grid; gap: 1.5rem; }   /* بالجوال تحت بعض */
+.contact-layout img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* الشعار دائري */
+.brand img { border-radius: 50%; object-fit: cover; }
+
+/* ===== media query: شاشات أكبر من 768px (تابلت) ===== */
+@media (min-width: 768px) {
+  .cards { grid-template-columns: repeat(2, 1fr); } /* كاردين بصف */
+  .hero { grid-template-columns: 1fr 1fr; align-items: center; }
+  /* النموذج يمين والصورة يسار (لأن الصفحة RTL) */
+  .contact-layout { grid-template-columns: 1fr 240px; align-items: center; }
+}
+
+/* ===== media query: سطح المكتب 1200px وأكثر ===== */
+@media (min-width: 1200px) {
+  .cards { grid-template-columns: repeat(4, 1fr); } /* 4 كاردات بصف */
+  .menu-btn { display: none; }                  /* نخفي زر القائمة */
+  .main-nav { display: block; width: auto; }    /* القائمة تظهر دائماً */
+  .main-nav ul { display: flex; gap: 0.5rem; margin: 0; }
+  .site-header { padding: 0.75rem 3rem; }
+  .hero h1 { font-size: 2.6rem; }
+}

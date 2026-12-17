@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- نوع المستند HTML5 -->
+<html lang="ar" dir="rtl"> <!-- اللغة عربي والاتجاه من اليمين لليسار -->
+<head>
+  <meta charset="UTF-8"> <!-- ترميز يدعم العربي -->
+  <!-- viewport: حتى يتصغر الموقع صح على الجوال -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية | حضانة وروضة جزيرة السعادة</title>
+  <link rel="stylesheet" href="css/style.css"> <!-- ملف CSS الخارجي الوحيد -->
+  <script src="js/script.js" defer></script> <!-- defer: يشتغل بعد تحميل الصفحة -->
+</head>
+<body>
+
+  <!-- header: رأس الصفحة (الشعار + الاسم + القائمة) -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="شعار الروضة: نجمة برتقالية داخل دائرة صفراء" width="48" height="48">
+      <span>حضانة وروضة جزيرة السعادة</span>
+    </a>
+    <!-- زر القائمة المنسدلة للجوال -->
+    <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="main-nav">القائمة</button>
+    <!-- nav: قائمة التنقل -->
+    <nav id="main-nav" class="main-nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- main: المحتوى الأساسي، وفيه h1 واحد فقط -->
+  <main>
+    <!-- قسم hero: الواجهة الرئيسية -->
+    <section class="hero">
+      <div class="hero-text">
+        <!-- عبارة ترحيب بالانكليزي: lang و dir حتى تنعرض من اليسار لليمين -->
+        <p class="welcome" lang="en" dir="ltr">Welcome to Little Stars! ⭐</p>
+        <h1>مكان آمن يتعلم فيه طفلك ويلعب</h1>
+        <p>منهج تعليمي مدروس، ووجبة غداء صحية، وأمان على مدار اليوم لطفلك في الحلة.</p>
+        <a class="btn" href="contact.html">سجّل طفلك</a>
+      </div>
+      <img src="images/hero.jpg" alt="رسم كرتوني لروضة ملونة وأطفال يلعبون في الحديقة قرب المراجيح والزحليقة">
+    </section>
+
+    <!-- قسم مختصر للخدمات -->
+    <section class="services">
+      <h2>خدماتنا</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>وجبة غداء صحية</h3>
+          <p>وجبة متكاملة ومدروسة، وهي مشمولة ضمن القسط.</p>
+        </article>
+        <article class="card">
+          <h3>أمان على مدار 24 ساعة</h3>
+          <p>نظام كاميرات مراقبة مستمر طوال اليوم.</p>
+        </article>
+        <article class="card">
+          <h3>منهج تعليمي</h3>
+          <p>تدريس منهجي كامل ومكثف على مدار الأسبوع.</p>
+        </article>
+        <article class="card">
+          <h3>خطوط نقل</h3>
+          <p>باصات مريحة وآمنة لتوصيل الأطفال.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer: ذيل الصفحة -->
+  <footer class="site-footer">
+    <p>حضانة وروضة جزيرة السعادة - العنوان: الحلة، حي الضباط، شارع 80، شارع الكابينات</p>
+    <p>هاتف: 07706469417</p>
+    <p>جميع الحقوق محفوظة 2026</p>
+  </footer>
+
+</body>
+</html>

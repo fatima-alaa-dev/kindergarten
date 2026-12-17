@@ -188,3 +188,11 @@ input:focus, textarea:focus, button:focus, a:focus {
   .site-header { padding: 0.75rem 3rem; }
   .hero h1 { font-size: 2.6rem; }
 }
+.card {
+  transition: transform 0.3s, box-shadow 0.3s; /* حركة ناعمة مدتها 0.3 ثانية */
+}
+
+.card:hover {                                  /* لما الماوس يوقف على الكارد */
+  transform: translateY(-8px);                 /* الكارد يطلع 8 بكسل لفوق */
+  box-shadow: 0 8px 20px rgba(31, 58, 95, 0.25); /* ويطلع له ظل */
+}
